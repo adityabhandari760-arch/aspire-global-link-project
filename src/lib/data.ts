@@ -132,7 +132,7 @@ const initialBlogs: Blog[] = [
     },
     "pdfUrl": "/pdf/1775160237228_Final-File-_-Prashant-Bora_compressed-1.pdf",
     "postImage": "/images/1775160237214_WhatsApp-Image-2026-02-12-at-2.07.30-PM.webp",
-    "views": 26789
+    "views": 26791
   },
   {
     "id": "1775571110850",

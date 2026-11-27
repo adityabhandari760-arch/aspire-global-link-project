@@ -6,26 +6,17 @@ import HTMLFlipBook from 'react-pageflip';
 import 'react-pdf/dist/Page/TextLayer.css';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 
-// Set worker URL using the recommended method
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// Serve PDF.js worker locally to avoid external CDN failures
+pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
 interface PdfFlipbookProps {
   fileUrl: string;
 }
 
-const PageComponent = React.forwardRef<HTMLDivElement, { pageNumber: number; currentPage: number }>((props, ref) => {
-  const [hasRendered, setHasRendered] = React.useState(false);
-  const isVisible = Math.abs(props.pageNumber - props.currentPage - 1) <= 4;
-  
-  React.useEffect(() => {
-    if (isVisible && !hasRendered) {
-      setHasRendered(true);
-    }
-  }, [isVisible, hasRendered]);
-
+const PageComponent = React.forwardRef<HTMLDivElement, { pageNumber: number; shouldRender: boolean }>((props, ref) => {
   return (
     <div ref={ref} className="bg-white overflow-hidden flex items-center justify-center relative shadow-lg">
-      {(hasRendered || isVisible) ? (
+      {props.shouldRender ? (
         <Page
           pageNumber={props.pageNumber}
           renderTextLayer={false}
@@ -47,17 +38,26 @@ PageComponent.displayName = 'PageComponent';
 export function PdfFlipbook({ fileUrl }: PdfFlipbookProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(0);
+  const [maxReachedPage, setMaxReachedPage] = useState<number>(0);
   const [orientation, setOrientation] = useState<'landscape' | 'portrait'>('landscape');
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
+    setLoadError(null);
     setNumPages(numPages);
   }
 
-  const handleFlip = (e: any) => {
+  function onDocumentLoadError(err: Error) {
+    console.error("Failed to load PDF document:", err);
+    setLoadError("Unable to load the magazine PDF right now. Please try again later.");
+  }
+
+  const handleFlip = (e: { data: number }) => {
     setCurrentPage(e.data);
+    setMaxReachedPage((prev) => Math.max(prev, e.data));
   };
 
-  const handleOrientationChange = (e: any) => {
+  const handleOrientationChange = (e: { data: 'landscape' | 'portrait' }) => {
     setOrientation(e.data);
   };
 
@@ -82,15 +82,30 @@ export function PdfFlipbook({ fileUrl }: PdfFlipbookProps) {
       <Document
         file={fileUrl}
         onLoadSuccess={onDocumentLoadSuccess}
+        onLoadError={onDocumentLoadError}
         className="flex justify-center w-full max-w-4xl"
         loading={
           <div className="flex items-center justify-center h-[565px] animate-pulse text-muted-foreground">
-            Loading Document...
+            Loading Magazine...
+          </div>
+        }
+        error={
+          <div className="flex flex-col items-center justify-center h-[300px] text-center px-6 text-muted-foreground">
+            <p className="font-medium text-foreground mb-2">
+              {loadError || "Failed to load PDF file."}
+            </p>
+            <a
+              href={fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-primary hover:underline"
+            >
+              Open PDF directly
+            </a>
           </div>
         }
       >
         {numPages > 0 && (
-          // @ts-ignore - Types for HTMLFlipBook are incomplete
           <HTMLFlipBook
             width={400}
             height={565}
@@ -113,7 +128,11 @@ export function PdfFlipbook({ fileUrl }: PdfFlipbookProps) {
             }}
           >
             {Array.from(new Array(numPages), (_, index) => (
-              <PageComponent key={`page_${index + 1}`} pageNumber={index + 1} currentPage={currentPage} />
+              <PageComponent
+                key={`page_${index + 1}`}
+                pageNumber={index + 1}
+                shouldRender={index <= maxReachedPage + 4 || Math.abs(index - currentPage) <= 4}
+              />
             ))}
           </HTMLFlipBook>
         )}

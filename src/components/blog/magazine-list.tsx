@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Blog } from "@/types";
 import { Eye } from "lucide-react";
+import { getYearUTC } from "@/lib/utils";
 
 interface MagazineListProps {
   initialMagazines: Blog[];
@@ -14,12 +15,12 @@ export function MagazineList({ initialMagazines }: MagazineListProps) {
   const [activeYear, setActiveYear] = React.useState<string>("all");
 
   // Last 7 years
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getUTCFullYear();
   const years = Array.from({ length: 2 }, (_, i) => (currentYear - i).toString());
 
   const filteredMagazines = React.useMemo(() => {
     if (activeYear === "all") return initialMagazines;
-    return initialMagazines.filter(mag => new Date(mag.date).getFullYear().toString() === activeYear);
+    return initialMagazines.filter(mag => getYearUTC(mag.date) === activeYear);
   }, [initialMagazines, activeYear]);
 
   return (
@@ -55,11 +56,11 @@ export function MagazineList({ initialMagazines }: MagazineListProps) {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
         {filteredMagazines.length > 0 ? (
           filteredMagazines.map((mag) => {
-            const magYear = new Date(mag.date).getFullYear().toString();
+            const magYear = getYearUTC(mag.date);
             return (
               <Link href={`/blog/${mag.slug}`} key={mag.id} className="group flex flex-col gap-3">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md shadow-md border border-border/50 group-hover:shadow-xl transition-all duration-300">
-                  <Image src={mag.coverImage || mag.postImage || "https://images.unsplash.com/photo-1542435503-91dce9c4e9c8?q=80&w=600&auto=format&fit=crop"} alt={mag.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={mag.coverImage || mag.postImage || "https://images.unsplash.com/photo-1542435503-91dce9c4e9c8?q=80&w=600&auto=format&fit=crop"} alt={mag.title} fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-300" />
                 </div>
                 <div>

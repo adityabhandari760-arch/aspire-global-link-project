@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { blogs, categories } from "@/lib/data";
 import { BlogList } from "@/components/blog/blog-list";
 import { Metadata } from "next";
@@ -46,7 +47,9 @@ export default async function BlogPage(props: {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogList initialBlogs={initialBlogs} categories={categories} type="blog" />
+        <Suspense fallback={<div className="py-12 text-center text-muted-foreground">Loading blogs...</div>}>
+          <BlogList initialBlogs={initialBlogs} categories={categories} type="blog" />
+        </Suspense>
       </div>
     </div>
   );

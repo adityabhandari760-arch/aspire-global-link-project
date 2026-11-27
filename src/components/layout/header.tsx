@@ -61,6 +61,12 @@ export function Header() {
                 Blogs
               </Link>
               <Link
+                href="/cxo-articles"
+                className="transition-colors hover:text-primary text-foreground/80"
+              >
+                CXO Articles
+              </Link>
+              <Link
                 href="/about"
                 className="transition-colors hover:text-primary text-foreground/80"
               >
@@ -105,6 +111,13 @@ export function Header() {
                 className="transition-colors hover:text-primary text-foreground/80"
               >
                 Blogs
+              </Link>
+              <Link
+                href="/cxo-articles"
+                onClick={() => setMobileMenuOpen(false)}
+                className="transition-colors hover:text-primary text-foreground/80"
+              >
+                CXO Articles
               </Link>
               <Link
                 href="/about"

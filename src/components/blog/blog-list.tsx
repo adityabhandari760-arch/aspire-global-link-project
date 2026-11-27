@@ -10,7 +10,7 @@ import { useDebounce } from "@/lib/hooks"; // We'll create this
 interface BlogListProps {
   initialBlogs: Blog[];
   categories: Category[];
-  type?: 'blog' | 'news';
+  type?: 'blog' | 'news' | 'cxo-articles';
 }
 
 export function BlogList({ initialBlogs, categories, type }: BlogListProps) {
@@ -26,17 +26,21 @@ export function BlogList({ initialBlogs, categories, type }: BlogListProps) {
   const debouncedSearch = useDebounce(searchQuery, 300);
   const [blogs, setBlogs] = React.useState<Blog[]>(initialBlogs);
   const [loading, setLoading] = React.useState(false);
+  const isFirstRender = React.useRef(true);
 
   React.useEffect(() => {
     const fetchFilteredBlogs = async () => {
-      setLoading(true);
+      if (!isFirstRender.current) {
+        setLoading(true);
+      }
+      isFirstRender.current = false;
       try {
         const url = new URL("/api/blogs", window.location.origin);
         if (type) url.searchParams.set("type", type);
         if (activeCategory !== "all") url.searchParams.set("category", activeCategory);
         if (debouncedSearch) url.searchParams.set("search", debouncedSearch);
 
-        const res = await fetch(url.toString());
+        const res = await fetch(url.toString(), { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           setBlogs(data);
@@ -55,7 +59,8 @@ export function BlogList({ initialBlogs, categories, type }: BlogListProps) {
     if (activeCategory !== "all") params.set("category", activeCategory);
     if (debouncedSearch) params.set("search", debouncedSearch);
 
-    const basePath = type === 'news' ? '/news' : '/blog';
+    const basePath =
+      type === 'news' ? '/news' : type === 'cxo-articles' ? '/cxo-articles' : '/blog';
     const newUrl = params.toString() ? `${basePath}?${params.toString()}` : basePath;
     router.replace(newUrl, { scroll: false });
 

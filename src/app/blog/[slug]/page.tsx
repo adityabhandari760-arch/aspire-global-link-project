@@ -7,6 +7,9 @@ import { Calendar, ChevronLeft, User, Eye } from "lucide-react";
 import { BlogCard } from "@/components/blog/blog-card";
 import { PdfFlipbookWrapper } from "@/components/widgets/pdf-flipbook-wrapper";
 import { ViewTracker } from "@/components/widgets/view-tracker";
+import { formatDateUTC, getYearUTC } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -67,11 +70,7 @@ export default async function BlogDetail(props: Props) {
   });
   const relatedBlogs = allRelated.filter(b => b.id !== blog.id).slice(0, 3);
 
-  const formattedDate = new Date(blog.date).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+  const formattedDate = formatDateUTC(blog.date, "long");
 
   return (
     <article className="min-h-screen bg-background pb-20">
@@ -90,11 +89,26 @@ export default async function BlogDetail(props: Props) {
         <div className="absolute inset-0 flex flex-col justify-end">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 max-w-4xl">
             <Link
-              href={blogType === 'magazine' ? '/magazine' : blogType === 'news' ? '/news' : '/blog'}
+              href={
+                blogType === 'magazine'
+                  ? '/magazine'
+                  : blogType === 'news'
+                  ? '/news'
+                  : blogType === 'cxo-articles'
+                  ? '/cxo-articles'
+                  : '/blog'
+              }
               className="inline-flex items-center text-primary hover:underline mb-6 font-medium"
             >
               <ChevronLeft className="h-4 w-4 mr-1" />
-              Back to {blogType === 'magazine' ? 'magazines' : blogType === 'news' ? 'news' : 'blogs'}
+              Back to{' '}
+              {blogType === 'magazine'
+                ? 'magazines'
+                : blogType === 'news'
+                ? 'news'
+                : blogType === 'cxo-articles'
+                ? 'CXO articles'
+                : 'blogs'}
             </Link>
 
             <div className="flex flex-wrap items-center gap-4 mb-4">
@@ -154,7 +168,27 @@ export default async function BlogDetail(props: Props) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-12 max-w-4xl">
         <div
           className="prose prose-lg dark:prose-invert prose-p:leading-relaxed prose-headings:font-bold prose-a:text-primary max-w-none"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{
+            __html: (() => {
+              const raw = blog.content || "";
+              const styles = Array.from(raw.matchAll(/<style[^>]*>[\s\S]*?<\/style>/gi))
+                .map((m) => m[0])
+                .join("\n");
+              const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+              const inner = bodyMatch
+                ? bodyMatch[1]
+                : raw
+                    .replace(/<!DOCTYPE[^>]*>/gi, "")
+                    .replace(/<\/?html[^>]*>/gi, "")
+                    .replace(/<head[^>]*>[\s\S]*?<\/head>/gi, "")
+                    .replace(/<\/?body[^>]*>/gi, "");
+              const cleanedInner = inner.replace(
+                /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+                ""
+              );
+              return bodyMatch && styles ? `${styles}\n${cleanedInner}` : cleanedInner;
+            })(),
+          }}
         />
 
 
@@ -179,12 +213,18 @@ export default async function BlogDetail(props: Props) {
       {relatedBlogs.length > 0 && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-20 max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 pb-4 border-b">
-            {blogType === 'magazine' ? 'Related Magazines' : blogType === 'news' ? 'Related News' : 'Related Articles'}
+            {blogType === 'magazine'
+              ? 'Related Magazines'
+              : blogType === 'news'
+              ? 'Related News'
+              : blogType === 'cxo-articles'
+              ? 'Related CXO Articles'
+              : 'Related Articles'}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {relatedBlogs.map(related => {
               if (blogType === 'magazine') {
-                const magYear = new Date(related.date).getFullYear().toString();
+                const magYear = getYearUTC(related.date);
                 return (
                   <Link href={`/blog/${related.slug}`} key={related.id} className="group flex flex-col gap-3">
                     <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md shadow-md border border-border/50 group-hover:shadow-xl transition-all duration-300">

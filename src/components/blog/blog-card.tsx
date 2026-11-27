@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Calendar, User, Eye } from "lucide-react";
 import { Blog } from "@/types";
 import { useCustomTheme } from "@/components/layout/theme-config-provider";
+import { formatDateUTC } from "@/lib/utils";
 
 interface BlogCardProps {
   blog: Blog;
@@ -16,11 +17,7 @@ export function BlogCard({ blog, compact = false }: BlogCardProps) {
 
   if (!blog) return null;
 
-  const formattedDate = new Date(blog.date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const formattedDate = formatDateUTC(blog.date, "short");
 
   if (compact) {
     return (

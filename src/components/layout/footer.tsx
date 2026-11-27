@@ -90,6 +90,11 @@ export function Footer() {
                   Blogs
                 </Link>
               </li>
+              <li>
+                <Link href="/cxo-articles" className="text-muted-foreground hover:text-foreground">
+                  CXO Articles
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -148,7 +153,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Aspire Globallink. All rights reserved.</p>
+          <p>&copy; {new Date().getUTCFullYear()} Aspire Globallink. All rights reserved.</p>
         </div>
       </div>
     </footer>

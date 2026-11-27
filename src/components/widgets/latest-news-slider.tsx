@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Blog } from '@/types';
 import { ChevronRight, Calendar } from 'lucide-react';
+import { formatDateUTC } from '@/lib/utils';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -56,6 +57,7 @@ export function LatestNewsSlider({ news, title = "Editor's Picks", link = "/blog
                     src={item.coverImage || item.postImage || "https://images.unsplash.com/photo-1542435503-91dce9c4e9c8?q=80&w=600&auto=format&fit=crop"}
                     alt={item.title}
                     fill
+                    sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3">
@@ -68,7 +70,7 @@ export function LatestNewsSlider({ news, title = "Editor's Picks", link = "/blog
                 <div className="flex flex-col flex-1">
                   <div className="flex items-center text-xs text-muted-foreground mb-2 font-medium">
                     <Calendar className="w-3.5 h-3.5 mr-1" />
-                    {new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                    {formatDateUTC(item.date, 'short')}
                   </div>
                   <h3 className="text-lg font-bold leading-snug group-hover:text-primary transition-colors line-clamp-2 mb-2">
                     {item.title}

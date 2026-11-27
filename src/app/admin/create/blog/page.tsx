@@ -211,6 +211,7 @@ export default function AdminBlogCreatePage() {
                 <select name="type" value={formData.type} onChange={handleInputChange} className="w-full px-3 py-2 border rounded-md bg-background">
                   <option value="blog">Blog</option>
                   <option value="news">News</option>
+                  <option value="cxo-articles">CXO Articles</option>
                   <option value="magazine">Magazine</option>
                 </select>
               </div>
@@ -376,7 +377,7 @@ export default function AdminBlogCreatePage() {
 function ManagePosts() {
   const [posts, setPosts] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const [activeTab, setActiveTab] = React.useState<'blog' | 'news' | 'magazine'>('blog');
+  const [activeTab, setActiveTab] = React.useState<'blog' | 'news' | 'cxo-articles' | 'magazine'>('blog');
   const [editingPostId, setEditingPostId] = React.useState<string | null>(null);
   const [editDate, setEditDate] = React.useState<string>('');
 
@@ -445,14 +446,14 @@ function ManagePosts() {
     <div className="bg-card p-6 rounded-xl border shadow-sm w-full">
       <h2 className="text-2xl font-bold mb-6">Manage Posts</h2>
       
-      <div className="flex border-b mb-6">
-        {(['blog', 'news', 'magazine'] as const).map(tab => (
+      <div className="flex border-b mb-6 overflow-x-auto">
+        {(['blog', 'news', 'cxo-articles', 'magazine'] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-3 font-medium text-sm transition-colors relative ${activeTab === tab ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+            className={`px-6 py-3 font-medium text-sm transition-colors relative whitespace-nowrap ${activeTab === tab ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
           >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}s
+            {tab === 'cxo-articles' ? 'CXO Articles' : `${tab.charAt(0).toUpperCase() + tab.slice(1)}s`}
             {activeTab === tab && (
               <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary" />
             )}

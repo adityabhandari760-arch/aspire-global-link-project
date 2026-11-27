@@ -2,6 +2,8 @@ import { blogs } from "@/lib/data";
 import { MagazineList } from "@/components/blog/magazine-list";
 import { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Magazine | Aspire Globallink",
   description: "Browse our latest digital magazines and publications.",

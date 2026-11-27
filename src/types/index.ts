@@ -14,7 +14,7 @@ export interface Blog {
   category: string;
   tags: string[];
   author: Author;
-  type?: 'blog' | 'news' | 'magazine'; // Added to distinguish content types
+  type?: 'blog' | 'news' | 'magazine' | 'cxo-articles'; // Added to distinguish content types
   featured?: boolean;
   trending?: boolean;
   pdfUrl?: string;
