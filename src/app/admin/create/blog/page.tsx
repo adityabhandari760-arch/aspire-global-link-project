@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ThemeCustomizer } from '@/components/admin/theme-customizer';
-import { LayoutTemplate, PlusCircle, ArrowLeft, Download, Calendar, Trash2, Settings, Eye, Pencil, Check, X } from 'lucide-react';
+import { LayoutTemplate, PlusCircle, ArrowLeft, Download, Trash2, Settings } from 'lucide-react';
 
 export default function AdminBlogCreatePage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -305,14 +305,6 @@ export default function AdminBlogCreatePage() {
                       <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm border border-primary/20">
                         {formData.category}
                       </span>
-                      <div className="flex items-center gap-2 text-muted-foreground text-xs font-medium">
-                        <Calendar className="h-3 w-3" />
-                        <span>{new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-muted-foreground text-xs font-medium">
-                        <Eye className="h-3 w-3" />
-                        <span>0</span>
-                      </div>
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
                       {formData.title || 'Your Title Here'}
@@ -378,8 +370,6 @@ function ManagePosts() {
   const [posts, setPosts] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [activeTab, setActiveTab] = React.useState<'blog' | 'news' | 'cxo-articles' | 'magazine'>('blog');
-  const [editingPostId, setEditingPostId] = React.useState<string | null>(null);
-  const [editDate, setEditDate] = React.useState<string>('');
 
   const fetchPosts = async () => {
     setLoading(true);
@@ -420,26 +410,6 @@ function ManagePosts() {
     }
   };
 
-  const handleEditDate = async (id: string) => {
-    if (!editDate) return;
-    try {
-      const res = await fetch('/api/blog/update-date', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, newDate: new Date(editDate).toISOString() }),
-      });
-      if (res.ok) {
-        setEditingPostId(null);
-        fetchPosts();
-      } else {
-        const err = await res.json();
-        alert('Failed to update date: ' + err.error);
-      }
-    } catch (e) {
-      alert('Failed to update date.');
-    }
-  };
-
   const filteredPosts = posts.filter(p => (p.type || 'blog') === activeTab);
 
   return (
@@ -474,8 +444,6 @@ function ManagePosts() {
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3 w-32">Category</th>
-                <th className="px-4 py-3 w-32">Date</th>
-                <th className="px-4 py-3 w-24">Views</th>
                 <th className="px-4 py-3 w-20 text-right">Actions</th>
               </tr>
             </thead>
@@ -490,49 +458,8 @@ function ManagePosts() {
                       {post.category}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">
-                    {editingPostId === post.id ? (
-                      <input 
-                        type="datetime-local" 
-                        value={editDate} 
-                        onChange={e => setEditDate(e.target.value)} 
-                        className="border rounded-md px-2 py-1 text-xs bg-background text-foreground"
-                      />
-                    ) : (
-                      new Date(post.date).toLocaleDateString()
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">
-                    <div className="flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5" /> {post.views || 0}
-                    </div>
-                  </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      {editingPostId === post.id ? (
-                        <>
-                          <button onClick={() => handleEditDate(post.id)} className="text-green-500 hover:bg-green-500/10 p-2 rounded-md transition-colors" title="Save Date">
-                            <Check className="w-4 h-4" />
-                          </button>
-                          <button onClick={() => setEditingPostId(null)} className="text-muted-foreground hover:bg-muted p-2 rounded-md transition-colors" title="Cancel">
-                            <X className="w-4 h-4" />
-                          </button>
-                        </>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            setEditingPostId(post.id);
-                            const d = new Date(post.date);
-                            const tzOffset = d.getTimezoneOffset() * 60000;
-                            const localISOTime = new Date(d.getTime() - tzOffset).toISOString().slice(0, 16);
-                            setEditDate(localISOTime);
-                          }}
-                          className="text-blue-500 hover:bg-blue-500/10 p-2 rounded-md transition-colors inline-flex items-center justify-center"
-                          title="Edit Date"
-                        >
-                          <Pencil className="w-4 h-4" />
-                        </button>
-                      )}
                       <button
                         onClick={() => handleDelete(post.id, post.title)}
                         className="text-red-500 hover:bg-red-500/10 p-2 rounded-md transition-colors inline-flex items-center justify-center"

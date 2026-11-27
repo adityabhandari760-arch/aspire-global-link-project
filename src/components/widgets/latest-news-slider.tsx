@@ -6,8 +6,7 @@ import { Navigation, Autoplay, FreeMode } from 'swiper/modules';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Blog } from '@/types';
-import { ChevronRight, Calendar } from 'lucide-react';
-import { formatDateUTC } from '@/lib/utils';
+import { ChevronRight } from 'lucide-react';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -68,10 +67,6 @@ export function LatestNewsSlider({ news, title = "Editor's Picks", link = "/blog
                 </div>
                 
                 <div className="flex flex-col flex-1">
-                  <div className="flex items-center text-xs text-muted-foreground mb-2 font-medium">
-                    <Calendar className="w-3.5 h-3.5 mr-1" />
-                    {formatDateUTC(item.date, 'short')}
-                  </div>
                   <h3 className="text-lg font-bold leading-snug group-hover:text-primary transition-colors line-clamp-2 mb-2">
                     {item.title}
                   </h3>

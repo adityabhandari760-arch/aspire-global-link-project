@@ -3,11 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogs } from "@/lib/data";
-import { Calendar, ChevronLeft, User, Eye } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { BlogCard } from "@/components/blog/blog-card";
 import { PdfFlipbookWrapper } from "@/components/widgets/pdf-flipbook-wrapper";
-import { ViewTracker } from "@/components/widgets/view-tracker";
-import { formatDateUTC, getYearUTC } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -70,11 +68,8 @@ export default async function BlogDetail(props: Props) {
   });
   const relatedBlogs = allRelated.filter(b => b.id !== blog.id).slice(0, 3);
 
-  const formattedDate = formatDateUTC(blog.date, "long");
-
   return (
     <article className="min-h-screen bg-background pb-20">
-      <ViewTracker id={blog.id} />
       {/* Hero Header */}
       <header className="relative w-full h-[50vh] min-h-[400px] bg-background">
         {/* <Image
@@ -115,14 +110,6 @@ export default async function BlogDetail(props: Props) {
               <span className="bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm border border-primary/20">
                 {blog.category}
               </span>
-              <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
-                <Calendar className="h-4 w-4" />
-                <span>{formattedDate}</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
-                <Eye className="h-4 w-4" />
-                <span>{blog.views || 0}</span>
-              </div>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
@@ -224,7 +211,6 @@ export default async function BlogDetail(props: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {relatedBlogs.map(related => {
               if (blogType === 'magazine') {
-                const magYear = getYearUTC(related.date);
                 return (
                   <Link href={`/blog/${related.slug}`} key={related.id} className="group flex flex-col gap-3">
                     <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md shadow-md border border-border/50 group-hover:shadow-xl transition-all duration-300">
@@ -235,7 +221,6 @@ export default async function BlogDetail(props: Props) {
                       <h3 className="font-bold text-foreground leading-tight line-clamp-2 group-hover:text-primary transition-colors">
                         {related.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground mt-1 font-medium">{magYear}</p>
                     </div>
                   </Link>
                 );

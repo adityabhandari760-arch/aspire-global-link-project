@@ -4,6 +4,7 @@ import * as React from "react";
 import type { Blog } from "@/types";
 import { MagazineSlider } from "@/components/widgets/magazine-slider";
 import { LatestNewsSlider } from "@/components/widgets/latest-news-slider";
+import { LogoMarqueeSection } from "@/components/widgets/logo-marquee-section";
 import { CxoArticlesSection } from "@/components/widgets/cxo-articles-section";
 
 interface HomeSectionsProps {
@@ -94,7 +95,10 @@ export function HomeSections({
       {/* 3. Top 10 Latest Blogs */}
       <LatestNewsSlider news={latestBlogs} title="Latest Blogs" link="/blog" />
 
-      {/* 4. CXO Articles (1 Featured + 2x2 Grid) */}
+      {/* 4. Trusted Exhibition of Global Business */}
+      <LogoMarqueeSection />
+
+      {/* 5. CXO Articles (1 Featured + 2x2 Grid) */}
       <CxoArticlesSection articles={cxoArticles} title="CXO Articles" link="/cxo-articles" />
     </div>
   );

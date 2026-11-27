@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, User, Eye } from "lucide-react";
 import { Blog } from "@/types";
 import { useCustomTheme } from "@/components/layout/theme-config-provider";
-import { formatDateUTC } from "@/lib/utils";
 
 interface BlogCardProps {
   blog: Blog;
@@ -16,8 +14,6 @@ export function BlogCard({ blog, compact = false }: BlogCardProps) {
   const { getClasses, getStyles } = useCustomTheme();
 
   if (!blog) return null;
-
-  const formattedDate = formatDateUTC(blog.date, "short");
 
   if (compact) {
     return (
@@ -36,10 +32,6 @@ export function BlogCard({ blog, compact = false }: BlogCardProps) {
           <h4 className="font-semibold text-sm md:text-base line-clamp-2 text-foreground/90 group-hover:text-primary transition-colors leading-snug">
             {blog.title}
           </h4>
-          <span className="text-xs text-muted-foreground mt-2 flex items-center gap-3 opacity-80">
-            <span className="flex items-center gap-1.5"><Calendar className="h-3 w-3" /> {formattedDate}</span>
-            <span className="flex items-center gap-1.5"><Eye className="h-3 w-3" /> {blog.views || 0}</span>
-          </span>
         </div>
       </Link>
     );
@@ -68,25 +60,9 @@ export function BlogCard({ blog, compact = false }: BlogCardProps) {
             {blog.title}
           </h3>
         </Link>
-        <p className="line-clamp-3 text-[15px] sm:text-base text-muted-foreground/90 mb-8 flex-grow leading-relaxed">
+        <p className="line-clamp-3 text-[15px] sm:text-base text-muted-foreground/90 flex-grow leading-relaxed">
           {blog.excerpt}
         </p>
-        {/* <div className="flex items-center justify-between mt-auto">
-          <div className="flex items-center gap-3">
-            <div className="relative h-9 w-9 rounded-full overflow-hidden bg-muted">
-              <Image src={blog.author.avatar} alt={blog.author.name} fill className="object-cover" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground/90">{blog.author.name}</span>
-              <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">{formattedDate}</span>
-            </div>
-          </div>
-        </div> */}
-        <div className="flex items-center text-xs text-muted-foreground font-medium opacity-80">
-          <span className="flex items-center gap-1.5"><Calendar className="h-3 w-3" /> {formattedDate}</span>
-          <span className="mx-2">•</span>
-          <span className="flex items-center gap-1.5"><Eye className="h-3 w-3" /> {blog.views || 0}</span>
-        </div>
       </div>
     </div>
   );

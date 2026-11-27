@@ -4,8 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Blog } from "@/types";
-import { ChevronRight, Calendar } from "lucide-react";
-import { formatDateUTC } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
 
 interface CxoArticlesSectionProps {
   articles: Blog[];
@@ -64,10 +63,6 @@ export function CxoArticlesSection({
               <span className="bg-muted text-foreground font-semibold px-2.5 py-0.5 rounded-sm border border-border/60">
                 {featured.category}
               </span>
-              <span className="flex items-center">
-                <Calendar className="w-3.5 h-3.5 mr-1" />
-                {formatDateUTC(featured.date, "short")}
-              </span>
             </div>
 
             <h3 className="text-2xl md:text-3xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors mb-3">
@@ -106,10 +101,6 @@ export function CxoArticlesSection({
                   <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
                     {item.excerpt}
                   </p>
-                  <div className="flex items-center text-xs text-muted-foreground mt-2 font-medium">
-                    <Calendar className="w-3 h-3 mr-1" />
-                    {formatDateUTC(item.date, "short")}
-                  </div>
                 </div>
               </Link>
             ))}
