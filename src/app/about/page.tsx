@@ -82,7 +82,7 @@ export default function AboutPage() {
             {[
               { stat: "3+", label: "Success Stories", icon: Award },
               { stat: "50+", label: "Countries Reached", icon: Globe },
-              { stat: "10K+", label: "Business Connections", icon: Users },
+              { stat: "85K", label: "Business Connections", icon: Users },
               { stat: "100%", label: "Commitment", icon: Handshake },
             ].map((item, i) => (
               <div key={i} className="text-center p-6 bg-card/50 rounded-3xl border border-border/50 backdrop-blur-sm transition-transform hover:scale-105">

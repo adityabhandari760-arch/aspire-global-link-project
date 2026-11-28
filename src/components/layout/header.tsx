@@ -3,8 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ThemeToggle } from "./theme-toggle";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useCustomTheme } from "@/components/layout/theme-config-provider";
 
 export function Header() {
@@ -76,10 +75,10 @@ export function Header() {
 
             </nav>
           </div>
-          <div className="flex items-center space-x-4">
-            <ThemeToggle />
+          <div className="flex items-center md:hidden">
             <button
-              className="md:hidden p-2 text-foreground/80 hover:text-primary transition-colors focus:outline-none"
+              className="p-2 text-foreground/80 hover:text-primary transition-colors focus:outline-none"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

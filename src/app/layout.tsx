@@ -20,7 +20,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: "Aspire Globallink",
-  description: "High-performance, SEO-friendly blog for Gaming, Entertainment, and Current Updates.",
+  description: "Global Business, Trade, Leadership & Industry Insights.",
+  openGraph: {
+    title: "Aspire Globallink",
+    description: "Global Business, Trade, Leadership & Industry Insights.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aspire Globallink",
+    description: "Global Business, Trade, Leadership & Industry Insights.",
+  },
   icons: {
     icon: '/aspire-globallink-fab.svg',
   }
