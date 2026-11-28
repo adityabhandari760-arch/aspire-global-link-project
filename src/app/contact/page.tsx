@@ -77,7 +77,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg">Email</h3>
-                  <p className="text-muted-foreground">aditya@aspiregloballink.com</p>
+                  <p className="text-muted-foreground">aditya.b@aspiregloballink.com</p>
                 </div>
               </div>
 

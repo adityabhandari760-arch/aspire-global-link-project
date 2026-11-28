@@ -59,7 +59,7 @@ export default function DisclaimerPage() {
                   We do not accept responsibility for any inaccurate or outdated information shared in advertorials or user-submitted content. All images, graphics, and media used in such posts are provided by users or organizations themselves. Aspire GlobalLink does not claim ownership of or responsibility for copyright issues related to such content. We are happy to give due credit upon request.
                 </p>
                 <p>
-                  Official communication from Aspire GlobalLink will only be conducted via email addresses associated with our domain such as <strong>aditya@aspiregloballink.com</strong>. We do not communicate using personal emails like Gmail, Yahoo, or others. Aspire GlobalLink is not liable for any communication made through unauthorized channels.
+                  Official communication from Aspire GlobalLink will only be conducted via email addresses associated with our domain such as <strong>aditya.b@aspiregloballink.com</strong>. We do not communicate using personal emails like Gmail, Yahoo, or others. Aspire GlobalLink is not liable for any communication made through unauthorized channels.
                 </p>
               </div>
             </section>

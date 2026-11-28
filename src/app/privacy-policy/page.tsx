@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           
           <div className="bg-card border shadow-sm rounded-[1.5rem] p-8 md:p-10 mb-10">
             <p className="lead text-xl text-foreground font-medium mb-0">
-              Aspire GlobalLink operates <strong>www.aspiregloballink.com</strong>. If you have any queries regarding the site or content that is present on site, you may directly contact us at <a href="mailto:aditya@aspiregloballink.com" className="text-primary hover:underline font-semibold">aditya@aspiregloballink.com</a>.
+              Aspire GlobalLink operates <strong>www.aspiregloballink.com</strong>. If you have any queries regarding the site or content that is present on site, you may directly contact us at <a href="mailto:aditya.b@aspiregloballink.com" className="text-primary hover:underline font-semibold">aditya.b@aspiregloballink.com</a>.
             </p>
             <p className="mt-4">
               We are a dynamic media platform, and try to explore different business fields such as IT, Healthcare, Manufacturing, Finance, Education, Export, Import etc.
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-4">What Rights Does the Visitor Have?</h2>
                 <p>
-                  Visitors have the right to view the information we hold. If one wishes to see so, please contact us at <a href="mailto:aditya@aspiregloballink.com" className="text-primary hover:underline font-semibold">aditya@aspiregloballink.com</a>.
+                  Visitors have the right to view the information we hold. If one wishes to see so, please contact us at <a href="mailto:aditya.b@aspiregloballink.com" className="text-primary hover:underline font-semibold">aditya.b@aspiregloballink.com</a>.
                 </p>
               </div>
             </section>

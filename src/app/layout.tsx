@@ -50,8 +50,9 @@ export default function RootLayout({
         <ThemeConfigProvider initialTheme={getThemeConfig()}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            defaultTheme="light"
+            forcedTheme="light"
+            enableSystem={false}
             disableTransitionOnChange
           >
           <Header />
