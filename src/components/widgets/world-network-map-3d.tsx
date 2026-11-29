@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import {
-  WORLD_MAP_PATHS,
+  WORLD_MAP_PATH,
   WORLD_NETWORK_HUBS,
   type WorldHub,
 } from "@/components/widgets/world-network-map-data";
@@ -350,13 +350,10 @@ export function WorldNetworkMap3D() {
           className="absolute inset-0 w-full h-full pointer-events-none opacity-45 dark:opacity-70"
           style={{ transform: "translate3d(4px, 8px, -12px)" }}
         >
-          {WORLD_MAP_PATHS.map((d, idx) => (
-            <path
-              key={`extrude-${idx}`}
-              d={d}
-              className="fill-neutral-400 dark:fill-slate-800"
-            />
-          ))}
+          <path
+            d={WORLD_MAP_PATH}
+            className="fill-neutral-400 dark:fill-slate-800"
+          />
         </svg>
 
         {/* Layer 2: Crisp Natural Earth World Continents */}
@@ -394,31 +391,25 @@ export function WorldNetworkMap3D() {
           </g>
 
           <g className="dark:hidden">
-            {WORLD_MAP_PATHS.map((d, idx) => (
-              <path
-                key={`world-light-${idx}`}
-                d={d}
-                fill="url(#worldLandLight)"
-                stroke="#ffffff"
-                strokeOpacity="0.38"
-                strokeWidth="0.55"
-                strokeLinejoin="round"
-              />
-            ))}
+            <path
+              d={WORLD_MAP_PATH}
+              fill="url(#worldLandLight)"
+              stroke="#ffffff"
+              strokeOpacity="0.38"
+              strokeWidth="0.55"
+              strokeLinejoin="round"
+            />
           </g>
 
           <g className="hidden dark:block">
-            {WORLD_MAP_PATHS.map((d, idx) => (
-              <path
-                key={`world-dark-${idx}`}
-                d={d}
-                fill="url(#worldLandDark)"
-                stroke="#0f172a"
-                strokeOpacity="0.45"
-                strokeWidth="0.55"
-                strokeLinejoin="round"
-              />
-            ))}
+            <path
+              d={WORLD_MAP_PATH}
+              fill="url(#worldLandDark)"
+              stroke="#0f172a"
+              strokeOpacity="0.45"
+              strokeWidth="0.55"
+              strokeLinejoin="round"
+            />
           </g>
         </svg>
 
